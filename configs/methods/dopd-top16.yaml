@@ -1,0 +1,9 @@
+name: dopd-top16
+objective: future_aware_forward_kl
+top_k: 16
+teacher_topk_normalization: full_vocabulary_mass
+student_normalization: full_vocabulary
+future_aware: true
+future_candidate_top_k: 16
+future_correction_strength: 0.5
+future_cache_budget_bytes: 2147483648

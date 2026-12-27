@@ -1,0 +1,7 @@
+name: visopd
+objective: visible_conditioned_marginal_cross_entropy
+# visible conditions on right evidence, suffix branches only on open suffixes,
+# and dense uses the full teacher distribution on the original rollout.
+arm: visible
+right_paths: 4
+student_normalization: full_vocabulary

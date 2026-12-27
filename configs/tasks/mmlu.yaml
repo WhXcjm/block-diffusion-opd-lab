@@ -1,0 +1,14 @@
+name: mmlu
+doc_count: 14042
+max_new_tokens: 4096
+budget_basis: dopd_appendix_c4
+budget_source: https://arxiv.org/html/2609.35362v1
+dataset_manifest: assets/data/mmlu/manifest.json
+split: test
+scoring: generated_option
+dataset:
+  repository: cais/mmlu
+  revision: c30699e8356da336a370243923dbaf21066bb9fe
+  source_file: all/test-00000-of-00001.parquet
+  local_file: source.parquet
+  sha256: 74a41822ce7d3def56e1682f958469c04642a5336a5ce912fa375fdb90fb25d7

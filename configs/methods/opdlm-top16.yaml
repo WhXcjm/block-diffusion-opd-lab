@@ -1,0 +1,6 @@
+name: opdlm-top16
+objective: forward_kl
+top_k: 16
+teacher_topk_normalization: full_vocabulary_mass
+student_normalization: full_vocabulary
+future_aware: false

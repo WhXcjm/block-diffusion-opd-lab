@@ -1,0 +1,11 @@
+name: eopdlm
+objective: forward_kl_plus_prefix_aligned_low_entropy_skewed_reverse_kl
+top_k: 16
+teacher_topk_normalization: full_vocabulary_mass
+student_normalization: full_vocabulary
+entropy_threshold_nats: 0.8
+entropy_comparison: less_than_or_equal
+prefix_alignment: left_complete_only
+reverse_skew_alpha: 0.05
+reverse_weight: 1.0
+forward_weight: 1.0

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opd"
+version = "0.1.0"
+description = "Qwen3 block diffusion distillation under verl on Ascend"
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6,<7"]
+
+[project.scripts]
+opd = "opd.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

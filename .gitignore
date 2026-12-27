@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+.venv/
+
+/archive/
+.env
+.env.local
+!.env.example
+/configs/experiment.yaml
+/configs/local/
+!/configs/experiment.example.yaml

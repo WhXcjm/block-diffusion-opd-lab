@@ -1,0 +1,6 @@
+name: sft
+objective: teacher_label_cross_entropy
+labels: frozen_teacher_sampled
+label_generation: {temperature: 1.0, top_p: 1.0, top_k: -1, seed: 10086, max_tokens: 4000, ignore_eos: true, stop_token_ids: [151645]}
+supervision: existing_block_mask_reconstruction
+exclude_eos_from_loss: true

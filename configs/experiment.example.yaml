@@ -1,0 +1,147 @@
+schema_version: 1
+project_root: ${OPD_PROJECT_ROOT}
+methods: [opdlm-top16, dopd-top16, sft, eopdlm, visopd]
+backends:
+  controller: verl
+  training: mindspeed_mm
+  generation: vllm_ascend
+  evaluation: lm_eval_harness
+  version_lock: env/versions.lock.json
+resources:
+  npu_count: 16
+  candidate_training: {tp: 2, dp: 8, pp: 1}
+  candidate_generation: {tp: 1, dp: 16, pp: 1}
+  exclusive_phases: true
+  wait_when_other_jobs_active: true
+  layouts_frozen_after_performance_acceptance: true
+  distributed_timeout_seconds: 180
+  worker_timeout_seconds: 600
+training:
+  final_round: 483
+  samples_per_round: 128
+  effective_batch: 8
+  updates_per_round: 16
+  total_updates: 7728
+  prompt_count: 61740
+  sample_positions: 61824
+  repeated_prefix_count: 84
+  sample_order: existing_order_cyclic
+  prepared_prompts: assets/data/opdlm/prompts.jsonl
+  sample_order_manifest: assets/data/opdlm/manifest.json
+  shuffle: false
+  seed: 10086
+  prompt_token_limit: 2000
+  initialization: assets/models/Qwen3-1.7B-a2d-init
+  teacher: assets/models/Qwen3-1.7B
+  teacher_revision: 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+  data_revision: 8e75403d0d10366874a6efca5545c2e0eb9bd6c2
+  source_data_sha256: 03ad89e0ea6561dac7377a8924e870f93caab27b97cd09a8fdcb85e2dab1a4ec
+  optimizer:
+    name: adamw
+    learning_rate: 1.0e-5
+    min_learning_rate: 1.0e-6
+    betas: [0.9, 0.999]
+    epsilon: 1.0e-8
+    weight_decay: 0.0
+    foreach: false
+    fused: false
+    gradient_clip_norm: 1.0
+    warmup_updates: 80
+    warmup_start: zero
+    schedule: cosine_by_optimizer_update
+  precision:
+    parameter_storage: float32
+    master_weights: original_fp32_parameters
+    optimizer_moments: float32
+    gradient_storage: float32
+    gradient_reduction: bfloat16
+    forward_backward: bfloat16
+    loss_softmax: float32
+    gradient_norm: float32
+  recompute:
+    enabled: true
+    granularity: decoder_layer
+    use_reentrant: false
+    preserve_rng_state: true
+  response_length:
+    min_tokens: 100
+    max_tokens: 4000
+    warmup_rounds: 100
+    schedule: opdlm_slow_cosine
+diffusion:
+  block_size: 4
+  denoising_steps: 4
+  mask_token_id: 151669
+  eos_token_id: 151645
+  block_alignment: response
+  reconstruction_alignment: response
+  reveal_confidence_threshold: 0.9
+  minimum_reveals: ceil_remaining_over_steps_left
+  exclude_eos_from_loss: true
+  training_sampling: {temperature: 1.0, top_p: 1.0, top_k: 0}
+  evaluation_decoding: greedy
+inference:
+  weight_dtype: bfloat16
+  compute_dtype: bfloat16
+  kv_cache_dtype: bfloat16
+  engine_kv_cache_setting: auto
+  weight_quantization: null
+  activation_quantization: null
+  kv_quantization: null
+  reject_quantized_metadata: true
+  attest_at: [startup, weight_sync, resume]
+checkpoints:
+  rolling_full_interval: 10
+  rolling_full_keep: 1
+  model_archive_interval: 50
+  final_full_permanent: true
+  atomic_publish: true
+  verify_before_latest: true
+  protect_active_references: true
+evaluation:
+  tasks: [mmlu, mmlu_pro, gpqa_diamond, gsm8k, math500, aime25]
+  periodic_task: gsm8k
+  periodic_interval: 50
+  final_tasks: all
+  baseline_once: true
+  protocol:
+    num_fewshot: 0
+    chat_template: qwen3
+    enable_thinking: false
+    generations_per_doc: 1
+    do_sample: false
+    temperature: 0.0
+    top_p: 1.0
+    natural_eos: true
+    stop_on_boxed_answer: false
+    max_new_tokens_excludes_prompt: true
+    require_prompt_plus_budget_fit: true
+  retries: 2
+  pause_dependency_chain_on_failure: true
+  resume_requires_exact_identity: true
+  publish_summary_only_when_complete: true
+logging:
+  schema_version: 1
+  metrics_file: metrics.jsonl
+  writer: verl_controller
+  flush_fsync: true
+  distinguish_diagnostic_runs: true
+  keep_raw_outputs_for_rescoring: true
+monitoring:
+  collect_interval_seconds: 300
+  inspection_interval_seconds: 7200
+  collection_stale_seconds: 600
+  stale_interpretation: collection_interrupted
+acceptance:
+  required:
+    - dependency_compatibility
+    - real_training_rollout_weight_sync_chain
+    - real_checkpoint_eval_resume_chain
+    - precision_and_no_quantization
+    - all_16_npus_and_stage_release
+    - all_methods_update_and_save
+    - checkpoint_boundary_recovery
+    - periodic_archive_independent_reload
+    - eval_triggers_retries_and_identity
+    - all_six_task_protocols
+    - independent_review

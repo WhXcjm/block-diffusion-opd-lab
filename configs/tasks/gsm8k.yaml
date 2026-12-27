@@ -1,0 +1,8 @@
+name: gsm8k
+doc_count: 1319
+max_new_tokens: 4096
+budget_basis: user_fixed_and_dopd_appendix_c4
+budget_source: https://arxiv.org/html/2609.35362v1
+dataset_manifest: assets/data/gsm8k/manifest.json
+split: test
+scoring: generated_math_answer

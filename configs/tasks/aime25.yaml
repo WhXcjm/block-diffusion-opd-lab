@@ -1,0 +1,15 @@
+name: aime25
+doc_count: 30
+max_new_tokens: 4096
+budget_basis: dopd_appendix_c4
+budget_source: https://arxiv.org/html/2609.35362v1
+dataset_manifest: assets/data/aime25/manifest.json
+split: test
+scoring: generated_math_answer
+dataset:
+  repository: math-ai/aime25
+  revision: 563bb8404243c5f09de6ec262f2db674fe5bce9b
+  source_file: test.jsonl
+  local_file: source.jsonl
+  sha256: b4e273c02d3e7fe1b74b59eae768fc8230bfb0f79539890cb56f4361caac0331
+  git_blob: 236626dd7679a0671562f76a0b6e21314529a348

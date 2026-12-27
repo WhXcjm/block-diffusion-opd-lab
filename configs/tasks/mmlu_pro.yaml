@@ -1,0 +1,14 @@
+name: mmlu_pro
+doc_count: 12032
+max_new_tokens: 4096
+budget_basis: dopd_appendix_c4
+budget_source: https://arxiv.org/html/2609.35362v1
+dataset_manifest: assets/data/mmlu_pro/manifest.json
+split: test
+scoring: generated_option
+dataset:
+  repository: TIGER-Lab/MMLU-Pro
+  revision: b189ec765aa7ed75c8acfea42df31fdae71f97be
+  source_file: data/test-00000-of-00001.parquet
+  local_file: source.parquet
+  sha256: 0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8
